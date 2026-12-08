@@ -1,0 +1,20 @@
+# Secrets - never upload these
+.env
+.env.*
+!.env.example
+
+# Dependencies and virtual environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Build output and logs
+dist/
+build/
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
