@@ -20,5 +20,3 @@ Then ask Copilot: "Read APP_BRIEF.md and start with your questions."
 **Does it need to connect to anything?**
 (Excel, email, another system, or "not sure")
 
-**Anything similar I have seen and like:**
-(a website, an app, or a screenshot. Optional)

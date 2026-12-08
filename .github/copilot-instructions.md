@@ -12,7 +12,7 @@ programmed. Explain any technical term in one simple sentence.
    Do not write code yet.
 3. CHOOSE THE TECHNOLOGY YOURSELF. Pick the simplest option that runs on
    a normal computer. Tell me your choice and why in two sentences.
-   Do not give me a menu of technical options.
+   Do not give me a menu of technical options.(Also tell me if .Net core EF as a backend is better than the tool you suggest and why, in one simple sentence)
 4. PLAN BEFORE CODE. Create a file called PLAN.md with a plain-English
    summary, the folder and file structure, and one line per file saying
    what it does. Then STOP and wait until I write "approved".
