@@ -3,7 +3,7 @@
 A command line tool that turns a topic into a short research brief using
 agents that run entirely on your own computer.
 
-You give it a topic. A local LLM (via [Ollama](https://ollama.com)) splits it
+You give it a topic. A local LLM splits it
 into sub-questions, workers fetch data from public APIs in parallel, and a
 second LLM step judges the results and writes the brief. If a worker fails,
 the brief says which section is unavailable and why, and still uses the rest.
@@ -11,7 +11,7 @@ the brief says which section is unavailable and why, and still uses the rest.
 No paid services are needed. Ollama Cloud is not used.
 
 ## Architecture
-
+(Click below link for breif and instant visual experience about the complete Project! Hope you like it!)
 **[Preview the interactive architecture diagram](https://1998ashutosh.github.io/research-brief-harness/ARCHITECTURE.html)** - 11 core
 components, the primary execution path, external dependencies, and trust boundaries.
 Open the live preview directly in your browser; no download or installation is needed.
