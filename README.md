@@ -11,11 +11,12 @@ the brief says which section is unavailable and why, and still uses the rest.
 No paid services are needed. Ollama Cloud is not used.
 
 ## Architecture
-(Click below link for breif and instant visual experience about the complete Project! Hope you like it!)
+(IMP: Click below link for breif and instant visual experience about the complete Project! Hope you like it!)
 **[Preview the interactive architecture diagram](https://1998ashutosh.github.io/research-brief-harness/ARCHITECTURE.html)** - 11 core
 components, the primary execution path, external dependencies, and trust boundaries.
 Open the live preview directly in your browser; no download or installation is needed.
 
+**********************************************
 For offline viewing, download the root [standalone HTML file](./ARCHITECTURE.html)
 and open it in your browser. The editable [Archify specification](./ARCHITECTURE.json)
 is alongside it.
