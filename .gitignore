@@ -22,3 +22,9 @@ build/
 .DS_Store
 Thumbs.db
 commit to add local planning files in gitignore
+
+# Local AI planning and prompt files
+APP_BRIEF.md
+PLAN.md
+START_HERE.md
+.github/
