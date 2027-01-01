@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Research Brief Runtime Architecture",
+    "subtitle": "Primary path, worker fan-out, persistence, and trust boundaries",
+    "output": "ARCHITECTURE.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/1998ashutosh/research-brief-harness.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "d774d640cad1ae4d52e8934c98d67e25215b6420"
+    }
+  },
+  "components": [
+    {
+      "id": "cli",
+      "type": "frontend",
+      "label": "CLI + Run Dispatch",
+      "sublabel": "topic or --resume",
+      "pos": [40, 300],
+      "size": [120, 64],
+      "sources": [
+        { "path": "src/research_brief/cli.py", "line": 71, "end_line": 98, "label": "CLI entry" },
+        { "path": "src/research_brief/run_commands.py", "line": 53, "end_line": 84, "label": "Run dispatch" }
+      ]
+    },
+    {
+      "id": "graph",
+      "type": "backend",
+      "label": "LangGraph Runtime",
+      "sublabel": "state and parallel routing",
+      "pos": [212, 300],
+      "size": [120, 64],
+      "sources": [
+        { "path": "src/research_brief/graph/builder.py", "line": 40, "end_line": 61, "label": "Graph wiring" },
+        { "path": "src/research_brief/graph/routing.py", "line": 16, "end_line": 33, "label": "Worker fan-out" }
+      ]
+    },
+    {
+      "id": "sqlite",
+      "type": "database",
+      "label": "SQLite Checkpoints",
+      "sublabel": "data/checkpoints.sqlite",
+      "pos": [212, 470],
+      "size": [120, 64],
+      "sources": [
+        { "path": "src/research_brief/graph/checkpointer.py", "line": 40, "end_line": 55, "label": "Checkpointer" },
+        { "path": "src/research_brief/pipeline.py", "line": 66, "end_line": 68, "label": "Checkpoint use" }
+      ]
+    },
+    {
+      "id": "planner",
+      "type": "backend",
+      "label": "Planner Node",
+      "sublabel": "3–5 sub-questions",
+      "pos": [459, 300],
+      "size": [120, 64],
+      "sources": [
+        { "path": "src/research_brief/nodes/planner.py", "line": 60, "end_line": 84, "label": "Planning node" },
+        { "path": "src/research_brief/nodes/planner_fallback.py", "line": 1, "end_line": 25, "label": "Fixed-plan fallback" }
+      ]
+    },
+    {
+      "id": "ollama",
+      "type": "cloud",
+      "label": "Ollama",
+      "sublabel": "local LLM runtime",
+      "pos": [459, 130],
+      "size": [120, 64],
+      "tag": "Local host",
+      "sources": [
+        { "path": "src/research_brief/llm/ollama_chat.py", "line": 34, "end_line": 66, "label": "Local model call" },
+        { "path": "src/research_brief/config.py", "line": 14, "end_line": 31, "label": "Ollama settings" }
+      ]
+    },
+    {
+      "id": "workers",
+      "type": "backend",
+      "label": "Worker Pool",
+      "sublabel": "parallel, failure-is-data",
+      "pos": [706, 300],
+      "size": [120, 64],
+      "sources": [
+        { "path": "src/research_brief/workers/registry.py", "line": 17, "end_line": 21, "label": "Worker registry" },
+        { "path": "src/research_brief/workers/safe_runner.py", "line": 18, "end_line": 49, "label": "Safe outcomes" }
+      ]
+    },
+    {
+      "id": "guardian",
+      "type": "external",
+      "label": "Guardian API",
+      "sublabel": "news + API key",
+      "pos": [625, 470],
+      "size": [120, 64],
+      "sources": [
+        { "path": "src/research_brief/clients/guardian_client.py", "line": 32, "end_line": 62, "label": "Guardian request" },
+        { "path": "src/research_brief/workers/guardian_worker.py", "line": 13, "end_line": 25, "label": "Guardian worker" }
+      ]
+    },
+    {
+      "id": "wttr",
+      "type": "external",
+      "label": "wttr.in",
+      "sublabel": "weather",
+      "pos": [805, 470],
+      "size": [120, 64],
+      "sources": [
+        { "path": "src/research_brief/clients/wttr_client.py", "line": 46, "end_line": 62, "label": "Weather request" },
+        { "path": "src/research_brief/workers/weather_worker.py", "line": 30, "end_line": 37, "label": "Weather worker" }
+      ]
+    },
+    {
+      "id": "country-data",
+      "type": "external",
+      "label": "Country Data APIs",
+      "sublabel": "Countries GraphQL + World Bank",
+      "pos": [985, 470],
+      "size": [120, 64],
+      "sources": [
+        { "path": "src/research_brief/clients/countries_graphql_client.py", "line": 47, "end_line": 69, "label": "Country lookup" },
+        { "path": "src/research_brief/workers/countries_worker.py", "line": 52, "end_line": 67, "label": "Country worker" }
+      ]
+    },
+    {
+      "id": "judge",
+      "type": "backend",
+      "label": "Judge Node",
+      "sublabel": "synthesize + confidence",
+      "pos": [953, 300],
+      "size": [120, 64],
+      "sources": [
+        { "path": "src/research_brief/nodes/judge.py", "line": 23, "end_line": 58, "label": "Judge fallback" },
+        { "path": "src/research_brief/nodes/judge_synthesis.py", "line": 38, "end_line": 66, "label": "Structured synthesis" }
+      ]
+    },
+    {
+      "id": "reporter",
+      "type": "frontend",
+      "label": "Terminal Reporter",
+      "sublabel": "brief + --verbose details",
+      "pos": [1200, 300],
+      "size": [120, 64],
+      "sources": [
+        { "path": "src/research_brief/reporting/run_report.py", "line": 32, "end_line": 52, "label": "Terminal output" },
+        { "path": "src/research_brief/reporting/brief_formatter.py", "line": 18, "end_line": 37, "label": "Brief formatting" }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Local application boundary",
+      "wraps": ["cli", "graph", "sqlite", "planner", "ollama", "workers", "judge", "reporter"],
+      "pad": 30
+    },
+    {
+      "kind": "security-group",
+      "label": "Public-network trust boundary",
+      "wraps": ["guardian", "wttr", "country-data"],
+      "pad": 18
+    }
+  ],
+  "connections": [
+    { "id": "cli-to-graph", "from": "cli", "to": "graph", "label": "invoke", "variant": "emphasis" },
+    { "id": "graph-to-planner", "from": "graph", "to": "planner", "label": "plan state", "variant": "emphasis" },
+    { "id": "planner-to-workers", "from": "planner", "to": "workers", "label": "Send 3–5 tasks", "variant": "emphasis" },
+    { "id": "workers-to-judge", "from": "workers", "to": "judge", "label": "append worker results", "variant": "emphasis" },
+    { "id": "judge-to-reporter", "from": "judge", "to": "reporter", "label": "brief / degraded", "variant": "emphasis" },
+    { "id": "planner-to-ollama", "from": "planner", "to": "ollama", "label": "structured plan", "variant": "security", "fromSide": "top", "toSide": "bottom" },
+    { "id": "judge-to-ollama", "from": "judge", "to": "ollama", "label": "structured synthesis", "variant": "security" },
+    { "id": "graph-to-sqlite", "from": "graph", "to": "sqlite", "label": "checkpoint each step", "variant": "dashed", "fromSide": "bottom", "toSide": "top" },
+    { "id": "workers-to-guardian", "from": "workers", "to": "guardian", "label": "GET articles", "variant": "dashed", "fromSide": "bottom", "toSide": "top" },
+    { "id": "workers-to-wttr", "from": "workers", "to": "wttr", "label": "GET weather", "variant": "dashed", "fromSide": "bottom", "toSide": "top" },
+    { "id": "workers-to-countries", "from": "workers", "to": "country-data", "label": "GraphQL / World Bank", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Primary path",
+      "items": ["Topic enters through CLI", "LangGraph routes the plan to parallel workers", "Judge synthesizes and reporter prints the brief"]
+    },
+    {
+      "dot": "emerald",
+      "title": "Reliability",
+      "items": ["SQLite checkpoints preserve completed graph steps", "Worker failures become unavailable sections", "All-worker failure skips the judge and returns degraded"]
+    },
+    {
+      "dot": "rose",
+      "title": "External trust",
+      "items": ["Ollama runs locally", "Guardian, wttr.in, and country APIs are public HTTPS dependencies", "LangSmith is optional and off unless a key and flag are present"]
+    }
+  ]
+}

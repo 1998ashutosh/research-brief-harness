@@ -10,6 +10,16 @@ the brief says which section is unavailable and why, and still uses the rest.
 
 No paid services are needed. Ollama Cloud is not used.
 
+## Architecture
+
+**[Interactive runtime architecture diagram](./ARCHITECTURE.html)** - 11 core
+components, the primary execution path, external dependencies, and trust boundaries.
+The standalone HTML file is at the repository root. GitHub displays HTML source;
+download the file and open it in your browser to explore the diagram.
+
+The editable [Archify specification](./ARCHITECTURE.json) is alongside it.
+The diagram below renders directly on GitHub.
+
 ## How it works
 
 ```mermaid

@@ -28,3 +28,7 @@ APP_BRIEF.md
 PLAN.md
 START_HERE.md
 .github/
+
+# Local diagram generation receipts and intermediate artifacts
+.archify/
+ARCHITECTURE.delivery.json
