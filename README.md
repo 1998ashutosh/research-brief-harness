@@ -1,4 +1,4 @@
-# Research brief pipeline
+#AgentHarness: Fault-Tolerant Multi-Agent Research Engine
 
 A command line tool that turns a topic into a short research brief using
 agents that run entirely on your own computer.
