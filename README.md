@@ -12,12 +12,13 @@ No paid services are needed. Ollama Cloud is not used.
 
 ## Architecture
 
-**[Interactive runtime architecture diagram](./ARCHITECTURE.html)** - 11 core
+**[Preview the interactive architecture diagram](https://1998ashutosh.github.io/research-brief-harness/ARCHITECTURE.html)** - 11 core
 components, the primary execution path, external dependencies, and trust boundaries.
-The standalone HTML file is at the repository root. GitHub displays HTML source;
-download the file and open it in your browser to explore the diagram.
+Open the live preview directly in your browser; no download or installation is needed.
 
-The editable [Archify specification](./ARCHITECTURE.json) is alongside it.
+For offline viewing, download the root [standalone HTML file](./ARCHITECTURE.html)
+and open it in your browser. The editable [Archify specification](./ARCHITECTURE.json)
+is alongside it.
 The diagram below renders directly on GitHub.
 
 ## How it works
