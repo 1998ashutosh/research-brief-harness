@@ -21,3 +21,4 @@ build/
 # Operating system files
 .DS_Store
 Thumbs.db
+commit to add local planning files in gitignore
